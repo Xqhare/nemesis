@@ -1,5 +1,5 @@
-use std::io;
 use nemesis::{NemesisCollection, NemesisError, NemesisResultExt};
+use std::io;
 
 fn read_config(path: &str) -> Result<String, NemesisError> {
     std::fs::read_to_string(path).map_err(|err| {
@@ -45,10 +45,13 @@ fn main() {
     let mut collection = NemesisCollection::new("startup_validation");
 
     let parse_err = io::Error::new(io::ErrorKind::InvalidInput, "Failed to parse port number");
-    collection.push(NemesisError::new("ConfigParser", parse_err).add_ctx("Port field validation failed"));
+    collection
+        .push(NemesisError::new("ConfigParser", parse_err).add_ctx("Port field validation failed"));
 
     let connection_err = io::Error::new(io::ErrorKind::ConnectionRefused, "Database offline");
-    collection.push(NemesisError::new("DatabaseConnector", connection_err).add_ctx("Failed to ping database"));
+    collection.push(
+        NemesisError::new("DatabaseConnector", connection_err).add_ctx("Failed to ping database"),
+    );
 
     if let Err(coll) = collection.into_result() {
         eprintln!("{coll}");

@@ -224,7 +224,10 @@ impl NemesisError {
     ///     panic!("failed to downcast");
     /// }
     /// ```
-    pub fn downcast_ref<T: std::error::Error + 'static>(&self) -> Option<&T> {
+    pub fn downcast_ref<T>(&self) -> Option<&T>
+    where
+        T: std::error::Error + 'static,
+    {
         self.leaf_error().downcast_ref::<T>()
     }
 
