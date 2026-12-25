@@ -284,6 +284,13 @@ impl NemesisError {
 
         Ok(())
     }
+
+    /// Convert this error into a display ready String.
+    ///
+    /// Its just a shorthand for `format!("{:#}", error)`.
+    pub fn display(&self) -> String {
+        format!("{:#}", self)
+    }
 }
 
 /// An iterator over the chain of nested [`NemesisError`]s.
